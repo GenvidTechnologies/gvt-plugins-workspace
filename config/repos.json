@@ -1,0 +1,70 @@
+{
+  "claimAccount": "ninoles",
+  "fullSyncHours": 24,
+  "leaseMinutes": 120,
+  "rateReserve": 1000,
+  "repos": [
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/claude-code-plugin-gvt-dev",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/construct3-chef",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/c3source",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/claude-code-plugin-gvt-construct3",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/claude-code-plugin-gvt-fleet",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/claude-code-plugin-gvt-wiki",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/mcp-utils",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/claude-code-gvt-marketplace",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "repo": "GenvidTechnologies/c3-domain-manager",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "repo": "GenvidTechnologies/construct3-sample",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "repo": "GenvidTechnologies/audit-core",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "repo": "GenvidTechnologies/public-github-actions",
+      "project": "GenvidTechnologies/1"
+    },
+    {
+      "enabled": true,
+      "repo": "GenvidTechnologies/gvt-plugins-workspace",
+      "project": "GenvidTechnologies/1"
+    }
+  ],
+  "version": 1
+}

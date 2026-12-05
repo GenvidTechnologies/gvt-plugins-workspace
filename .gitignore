@@ -1,0 +1,10 @@
+/repos/
+/state/
+node_modules/
+*.log
+.env
+.claude/settings.local.json
+
+# Local planning artifacts (plan-task)
+/plan.md
+/plan.*.md

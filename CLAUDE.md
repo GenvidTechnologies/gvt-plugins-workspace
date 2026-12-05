@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+## Purpose
+
+This repository is a `gvt-fleet` workspace: the configuration and runtime folders of one coach and its team of Claude Code sessions, working on the issues of the GenvidTechnologies Claude Code plugin repositories through the `gvt-fleet` coordinator. Its GitHub project is GenvidTechnologies/1 (gvt-plugins).
+
+The `gvt-fleet` CLI and the coach's skills are not here. They ship in the `gvt-fleet` plugin, from the public repository GenvidTechnologies/claude-code-plugin-gvt-fleet, which also holds the command reference, the design and the decision records. A CLI or skill change goes to that repository.
+
+## Layout
+
+| Path | Domain | Notes |
+|---|---|---|
+| `config/repos.json` | configuration | The managed repositories and their project. Reference: `wiki/configuration.md` in the plugin repository. |
+| `config/branches.json` | configuration | The coach's decisions about branches that no worker owns. |
+| `state/`, `repos/` | runtime | Gitignored. Created by the CLI: the caches, the claims and the base clones. |
+
+## Run the coach
+
+Start Claude Code at the root of this repository and run `/gvt-fleet:coach`. The skill passes this folder as `--workspace`. Run one coach session per workspace, and never pass another workspace's folder.
+
+Keep the clone outside any other workspace's folder tree. A workspace nested in another one's tree splits the hooks, which take the innermost workspace, from the CLI, which takes the outermost.
+
+## Public repository
+
+This repository is public. Every tracked file, issue, pull request and comment names only public repositories and no machine path or user folder. Before a commit, run the gvt-fleet plugin's private-name check from a checkout of the plugin repository: `node .github/scripts/private-names.mjs --root <this clone> .`.
+
+## Safety rules
+
+- Never run git in, or edit, a checkout that this workspace does not own. The coordinator works only in its own base clones under `repos/` and their worktrees.
+- A worker session does not remove its own worktree: after the merge, the coach runs `gvt-fleet wrap <ref>`.
+- Only `gvt-fleet install-hooks` writes `~/.claude/settings.json`.
+- This repository is in its own managed set. `gvt-fleet dispatch` refuses one of its issues unless `--allow-self` is given. A worker runs in a worktree of the base clone, so its change reaches the main checkout only when that checkout pulls after the merge.
+
+## Commits
+
+- Subject line in the imperative mood.
+- The body explains why, not what.

@@ -1,0 +1,6 @@
+{
+  "enabledPlugins": {
+    "gvt-fleet@gvt-plugins": true,
+    "gvt-dev@gvt-plugins": true
+  }
+}
