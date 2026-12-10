@@ -12,6 +12,7 @@ The `gvt-fleet` CLI and the coach's skills are not here. They ship in the `gvt-f
 |---|---|---|
 | `config/repos.json` | configuration | The managed repositories and their project. Reference: `wiki/configuration.md` in the plugin repository. |
 | `config/branches.json` | configuration | The coach's decisions about branches that no worker owns. |
+| `wiki/issue-triage.md` | documentation | The triage contract that `/gvt-dev:triage-issues` reads. It is at the default path, so `.gvt-agent.json` has no override for it. |
 | `state/`, `repos/` | runtime | Gitignored. Created by the CLI: the caches, the claims and the base clones. |
 
 ## Run the coach
