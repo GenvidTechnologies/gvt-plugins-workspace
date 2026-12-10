@@ -66,6 +66,19 @@ Every triaged issue has enough to act on:
 When an essential is missing, add the `question` label and comment exactly what
 is needed.
 
+An issue whose work spans several repositories needs a survey of every
+repository of `config/repos.json`, enabled or not:
+
+1. Read the state that the issue changes in each repository. For a label, that is
+   the label list, the open and closed issues that carry it, and the triage contract.
+2. Put a table in the body with the work that each repository needs.
+3. Write acceptance criteria that fail in each repository that still needs work.
+
+Observed in the triage of #1: its criterion listed only open issues with the
+label `bug`, so it already passed in 10 of 13 repositories. It did not cover
+closed issues, and the table of the body left out three repositories whose
+contract applies `bug`.
+
 This repository is public. An issue title, body or comment names only public
 repositories, and no machine path or user folder.
 
