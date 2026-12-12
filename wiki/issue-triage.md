@@ -44,6 +44,24 @@ goals. `Standalone` marks an issue that serves no larger goal.
 Propose a road block for each triaged issue that stays open. Set it only with
 approval, through the recipe "Set road block".
 
+The "Set road block" recipe without `--apply` writes nothing. It prints the
+options and the current value of the issue, so the analyst can run it to read
+the options. Run it on a related issue to read that issue's road block.
+
+Choose the road block in this order:
+
+1. A follow-up in this repository of an issue of another repository takes the
+   road block of that issue. When that issue is closed, take the road block of
+   an open sibling, such as a follow-up of the same issue in its own repository.
+2. Any other issue takes the goal that its outcome serves, from the project
+   README.
+3. An issue that serves no goal takes `Standalone`.
+
+Observed in the triage of #7: #7 follows up
+GenvidTechnologies/claude-code-plugin-gvt-fleet#89, which is closed. Its open
+sibling GenvidTechnologies/claude-code-plugin-gvt-fleet#298 is in G16, so #7
+took G16.
+
 ## Labels
 
 - category — exactly one of `type:bug` / `enhancement` / `documentation` / `question`.
@@ -101,6 +119,24 @@ per-item approval.
 Express a dependency with a `Blocked by #<id>` line, in the body or in a comment
 of the blocked issue. Write a reference to another repository as `owner/repo#N`:
 a bare `#N` means an issue of this repository.
+
+When an issue waits for a release of another repository, for example a change of
+the `gvt-fleet` plugin that is merged but not yet tagged, write two lines:
+
+```
+Blocked by owner/repo#N
+Deferred until <plugin> tags the release that ships the blocking issue above. Remove this line once that tag exists.
+```
+
+The reference check reads a wait stated in prose, such as "applies once the
+release is installed", as no blocker, so the issue reads as ready. Before a body
+is written, check the draft with the `issue-refs.mjs extract` script of the
+triage skill, and confirm that it prints a `blocked-by` reference and the
+deferral trigger.
+
+Observed in the triage of #7: its body stated the wait for the release that ships
+GenvidTechnologies/claude-code-plugin-gvt-fleet#89 only in prose, so the check
+read #7 as ready while the installed plugin still refused the dispatch.
 
 ## Mutation recipes
 
