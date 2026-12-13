@@ -30,6 +30,9 @@ This repository is public. Every tracked file, issue, pull request and comment n
 
 `.github/workflows/ci.yml` runs on every pull request and on a push to `main`. It fetches the gvt-fleet plugin at the release tag in `GVT_FLEET_REF` and runs three checks: the private-name scan, `gvt-fleet check-config` on `config/repos.json` and `config/branches.json`, and a JSON parse of every tracked `.json` file, `.gvt-agent.json` among them. CI does not replace the local private-name check: run it before each commit, because a pushed private name is public even when CI fails. When the workspace moves to a new plugin version, bump `GVT_FLEET_REF` in the same pull request.
 
+- To run `check-config` locally on a worktree or a copy of this repository, set `CLAUDE_PLUGIN_DATA` to a temporary folder. `check-config` adds the folder it checks to the workspace registry of the machine, and a worktree listed there makes every later run report each repository as an overlap.
+- To test that the private-name step fails, use a made-up machine path: a drive letter, a colon, then `/repos/`. Never use a real private name, because a pushed pull request is public even when CI fails.
+
 ## Safety rules
 
 - Never run git in, or edit, a checkout that this workspace does not own. The coordinator works only in its own base clones under `repos/` and their worktrees.
