@@ -1,0 +1,60 @@
+name: CI
+
+# Runs on every pull request, whatever its base (main or a worker's integration
+# branch), and on a push to main. It needs no secret: both repositories are public.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # The gvt-fleet plugin release whose checks this repository runs. Pin a
+      # release tag, never main, so that a plugin change cannot break this CI
+      # with no change here. Bump it when the workspace moves to a new plugin
+      # version.
+      GVT_FLEET_REF: v0.11.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Outside the workspace, so the private-name scan and check-config see
+      # only this repository's files.
+      - name: Fetch the gvt-fleet plugin
+        run: |
+          git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$GVT_FLEET_REF" https://github.com/GenvidTechnologies/claude-code-plugin-gvt-fleet.git "$RUNNER_TEMP/gvt-fleet"
+          echo "GVT_FLEET=$RUNNER_TEMP/gvt-fleet" >> "$GITHUB_ENV"
+
+      - name: Private names
+        run: node "$GVT_FLEET/.github/scripts/private-names.mjs" --root . .
+
+      # check-config reads config/repos.json and config/branches.json. It also
+      # records the workspace in the plugin data folder, so point that at a
+      # throwaway folder.
+      - name: Fleet configuration
+        env:
+          CLAUDE_PLUGIN_DATA: ${{ runner.temp }}/gvt-fleet-data
+        run: node "$GVT_FLEET/plugin/cli/bin/gvt-fleet.mjs" --workspace . --json check-config
+
+      # check-config does not read .gvt-agent.json, and a broken one stops the
+      # gvt-dev skills. Parse every tracked JSON file.
+      - name: JSON syntax
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "::error file=$f::invalid JSON"; status=1; }
+          done < <(git ls-files -z -- '*.json')
+          exit $status
