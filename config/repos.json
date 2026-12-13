@@ -64,6 +64,9 @@
       "enabled": true,
       "repo": "GenvidTechnologies/gvt-plugins-workspace",
       "project": "GenvidTechnologies/1"
+    },
+    {
+      "repo": "not-a-repo"
     }
   ],
   "version": 1
