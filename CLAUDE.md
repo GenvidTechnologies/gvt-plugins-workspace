@@ -10,6 +10,7 @@ The `gvt-fleet` CLI and the coach's skills are not here. They ship in the `gvt-f
 
 | Path | Domain | Notes |
 |---|---|---|
+| `.github/workflows/ci.yml` | CI | The checks on each pull request. See [CI](#ci). |
 | `config/repos.json` | configuration | The managed repositories and their project. Reference: `wiki/configuration.md` in the plugin repository. |
 | `config/branches.json` | configuration | The coach's decisions about branches that no worker owns. |
 | `wiki/issue-triage.md` | documentation | The triage contract that `/gvt-dev:triage-issues` reads. It is at the default path, so `.gvt-agent.json` has no override for it. |
@@ -24,6 +25,13 @@ Keep the clone outside any other workspace's folder tree. A workspace nested in 
 ## Public repository
 
 This repository is public. Every tracked file, issue, pull request and comment names only public repositories and no machine path or user folder. Before a commit, run the gvt-fleet plugin's private-name check from a checkout of the plugin repository: `node .github/scripts/private-names.mjs --root <this clone> .`.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request and on a push to `main`. It fetches the gvt-fleet plugin at the release tag in `GVT_FLEET_REF` and runs three checks: the private-name scan, `gvt-fleet check-config` on `config/repos.json` and `config/branches.json`, and a JSON parse of every tracked `.json` file, `.gvt-agent.json` among them. CI does not replace the local private-name check: run it before each commit, because a pushed private name is public even when CI fails. When the workspace moves to a new plugin version, bump `GVT_FLEET_REF` in the same pull request.
+
+- To run `check-config` locally on a worktree or a copy of this repository, set `CLAUDE_PLUGIN_DATA` to a temporary folder. `check-config` adds the folder it checks to the workspace registry of the machine, and a worktree listed there makes every later run report each repository as an overlap.
+- To test that the private-name step fails, use a made-up machine path: a drive letter, a colon, then `/repos/`. Never use a real private name, because a pushed pull request is public even when CI fails.
 
 ## Safety rules
 
