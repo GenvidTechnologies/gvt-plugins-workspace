@@ -23,7 +23,7 @@ jobs:
       # release tag, never main, so that a plugin change cannot break this CI
       # with no change here. Bump it when the workspace moves to a new plugin
       # version.
-      GVT_FLEET_REF: v0.11.0
+      GVT_FLEET_REF: v0.12.0
     steps:
       - uses: actions/checkout@v4
 
