@@ -26,7 +26,7 @@ Keep the clone outside any other workspace's folder tree. A workspace nested in 
 
 This repository is public. Every tracked file, issue, pull request and comment names only public repositories and no machine path or user folder. Before a commit, run the gvt-fleet plugin's private-name check from a checkout of the plugin repository: `node .github/scripts/private-names.mjs --root <this clone> .`.
 
-Run the same check before filing an issue, a pull request or a comment on any public repository, this one or a managed one. The script scans only files that git tracks, so put the draft in a folder, run `git init` and `git add .` there, then run the check with `--root <that folder> .`. Remove this workaround when GenvidTechnologies/claude-code-plugin-gvt-fleet#317 ships a mode that scans untracked files.
+Run the same check before filing an issue, a pull request or a comment on any public repository, this one or a managed one. Write the draft to a file and run the check in its `--files` mode, which reads files that git does not track: `node .github/scripts/private-names.mjs --files <draft file or folder>`. The mode needs a checkout of the plugin repository at v0.12.0 or later.
 
 ## CI
 
