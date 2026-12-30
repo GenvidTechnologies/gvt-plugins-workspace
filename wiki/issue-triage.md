@@ -138,6 +138,19 @@ Observed in the triage of #7: its body stated the wait for the release that ship
 GenvidTechnologies/claude-code-plugin-gvt-fleet#89 only in prose, so the check
 read #7 as ready while the installed plugin still refused the dispatch.
 
+When the release is tagged, replace both lines with one:
+
+```
+No longer blocked: owner/repo#N ships in <version>.
+```
+
+Do not remove only the `Deferred until` line. The reference check then reads the
+closed blocker as not shown to be released, and the issue stays blocked.
+
+Observed in the second triage of #7: with only the `Deferred until` line removed,
+the check read #7 as `blocked`. With the line above in place of both, it read #7
+as `ready`.
+
 ## Mutation recipes
 
 The exact commands the triage skill runs to apply **approved** changes. `{id}`,
